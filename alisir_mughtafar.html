@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قاعدة اليسير مغتفر</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            padding: 20px;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #16222a 0%, #3a6073 100%);
+            color: white;
+            padding: 50px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '🕊️';
+            font-size: 120px;
+            position: absolute;
+            top: -20px;
+            right: 50px;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        .header h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+            50% { text-shadow: 0 0 20px rgba(255,255,255,0.5); }
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            background: #f8f9fa;
+            padding: 20px;
+            gap: 15px;
+            border-bottom: 3px solid #2193b0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .tab-btn {
+            background: white;
+            border: 2px solid #2193b0;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: #2193b0;
+        }
+        
+        .tab-btn:hover {
+            background: #2193b0;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(33, 147, 176, 0.4);
+        }
+        
+        .tab-btn.active {
+            background: #2193b0;
+            color: white;
+            box-shadow: 0 5px 15px rgba(33, 147, 176, 0.4);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-right: 5px solid #2193b0;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .card-icon {
+            font-size: 3em;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            opacity: 0.2;
+        }
+        
+        .card h3 {
+            color: #16222a;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            padding-right: 10px;
+        }
+        
+        .definition-box {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-right: 4px solid #ff6b6b;
+        }
+        
+        .evidence-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ayah-box {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.3em;
+            text-align: center;
+            line-height: 2;
+            border: 2px dashed #ff6b6b;
+        }
+        
+        .hadith-box {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-family: 'Amiri', serif;
+            font-size: 1.2em;
+            border: 2px solid #4ecdc4;
+            position: relative;
+            padding-right: 50px;
+        }
+
+        .hadith-box::before {
+            content: 'ﷺ';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+            color: #4ecdc4;
+        }
+
+        .athar-box {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.2em;
+            border: 2px solid #8e44ad;
+            position: relative;
+            padding-right: 50px;
+        }
+
+        .athar-box::before {
+            content: '💬';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2em;
+        }
+        
+        .list-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .list-item:hover {
+            transform: translateX(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .list-number {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+        
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .condition-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid #2193b0;
+            position: relative;
+            padding-top: 30px;
+        }
+        
+        .condition-number {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background: linear-gradient(135deg, #2193b0 0%, #6dd5ed 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .condition-title {
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #16222a;
+            margin-bottom: 10px;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.3);
+        }
+        
+        .success-box {
+            background: linear-gradient(135deg, #06beb6 0%, #48b1bf 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            font-size: 1.2em;
+            box-shadow: 0 5px 20px rgba(6,190,182,0.3);
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #f6d365 0%, #fda085 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+        
+        .quote-box {
+            background: #fff;
+            border-right: 5px solid #ff6b6b;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 1.2em;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4em;
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            opacity: 0.1;
+            font-family: serif;
+            color: #ff6b6b;
+        }
+        
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.3);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #16222a 0%, #3a6073 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            .tab-btn {
+                padding: 10px 15px;
+                font-size: 0.9em;
+            }
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-indicator">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>قاعدة "اليسير مغتفر"</h1>
+            <p class="subtitle">الشيء اليسير التافه معفو عنه، فهو في حكم المعدوم لأن في اجتنابه والاحتراز منه حرجاً ومشقة</p>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showSection('meaning')">📝 المعنى والشروط</button>
+            <button class="tab-btn" onclick="showSection('evidence')">📖 الأدلة</button>
+            <button class="tab-btn" onclick="showSection('applications')">⚖️ التطبيقات</button>
+            <button class="tab-btn" onclick="showSection('estimations')">📏 مقادير اليسير ونقدها</button>
+        </div>
+
+        <div class="content">
+            <!-- المعنى والشروط -->
+            <div id="meaning" class="section active">
+                <div class="card">
+                    <div class="card-icon">📝</div>
+                    <h3>المعنى الإجمالي وصيغ القاعدة</h3>
+                    <div class="quote-box">
+                        <strong>المعنى الإجمالي للقاعدة:</strong> أي الشيء اليسير التافه معفو عنه، فهو في حكم المعدوم لأن في اجتنابه والاحتراز منه حرجاً ومشقة. ومثاله: العفو عن يسير الغرر الذي لا ينفك عنه ويشقّ الاحتراز منه.
+                    </div>
+                    <div class="definition-box" style="border-right-color: #2193b0;">
+                        <h4>صيغ القاعدة:</h4>
+                        <p>لها عدة صيغ عند الفقهاء منها: اليسير لا حكم له، التافه في حكم العدم، اليسير تجرى في المسامحة فيه، القليل معفو عنه... إلخ.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <h3>شروط إعمال القاعدة (مهم)</h3>
+                    <div class="warning-box" style="font-size: 1.1em;">
+                        ليس كل يسير مغتفراً في جميع الأحوال، فالشارع مثلاً لم يغتفر يسير الخمر: (ما أسكر كثيره فقليله حرام). فللقاعدة شروط تضبطها:
+                    </div>
+                    <div class="conditions-grid">
+                        <div class="condition-card"><div class="condition-number">1</div><p>اليسير الذي <span class="highlight">يشق الاحتراز عنه</span> كيسير النجاسة ويسير الغرر، الذي تعم البلوى به ويعسر الاحتراز منه.</p></div>
+                        <div class="condition-card"><div class="condition-number">2</div><p>اليسير الذي دلّت <span class="highlight">النصوص على الترخيص فيه</span> للحاجة كمقدار أصبعين أو ثلاثة أو أربعة من الحرير في ثوب الرجل فقد رخص فيه النبي صلى الله عليه وسلم، وكالقدح يُكسَر فيتخذ مكان الشعب (الكسر) سلسلة من فضة.</p></div>
+                        <div class="condition-card"><div class="condition-number">3</div><p>اليسير الذي <span class="highlight">لا تنصرف الأغراض إليه عادة</span>: أي لا تقع المشاحة فيه ولا الخصومة لتفاهته، كاستئجار العامل لطعامه فالطعام هين تتسامح به النفوس.</p></div>
+                        <div class="condition-card"><div class="condition-number">4</div><p>اليسير الذي <span class="highlight">يُستهلك في عين غالبة</span> أي لا يبقى له أثر (كطعم أو لون أو رائحة) كقطرة خمر أو بول في بئر.</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الأدلة -->
+            <div id="evidence" class="section">
+                <div class="card">
+                    <div class="card-icon">📖</div>
+                    <h3>أدلة تأصيل القاعدة <small>(المطلوب دليل واحد من كل مصدر)</small></h3>
+                    <div class="evidence-box">
+                        <h4>1- القرآن الكريم</h4>
+                        <div class="ayah-box">﴿ الَّذِينَ يَجْتَنِبُونَ كَبَائِرَ الْإِثْمِ وَالْفَوَاحِشَ إِلَّا اللَّمَمَ ۚ إِنَّ رَبَّكَ وَاسِعُ الْمَغْفِرَةِ ﴾<br><small>فاللمم صغائر الذنوب يسيرة وعد الله بمغفرتها مالم يصر عليها أو يستخف بها.</small></div>
+                    </div>
+                     <div class="evidence-box" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                        <h4 style="color:#16222a;">2- السنة النبوية (كثيرة)</h4>
+                        <div class="hadith-box">أ- حديث عمر رضي الله عنه: "نهى نبي الله صلى الله عليه وسلم عن لبس الحرير إلا موضع أصبعين أو ثلاث أو أربع".<br><small>هذا القدر يسير فرخص فيه الشارع.</small></div>
+                        <div class="hadith-box">ب- حديث أنس: "أن قدح النبي صلى الله عليه وسلم انكسر فاتخذ مكان الشعب سلسلة من فضة".<br><small>فلما كان موضع الشعب يسيراً تسامح فيه النبي صلى الله عليه وسلم.</small></div>
+                    </div>
+                     <div class="evidence-box" style="background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);">
+                        <h4 style="color:#16222a;">3- آثار الصحابة والسلف</h4>
+                        <div class="athar-box">أ- قالت عائشة رضي الله عنها: "كان يكون لإحدانا الدرع (الثوب) فيه تحيض ثم ترى فيه قطرة دم فتقصعه بريقها".<br><small>فقصع الدم بالريق لا يطهر الثوب لكن عُفي عما يبقى لمشقة الاحتراز.</small></div>
+                        <div class="athar-box">ب- سئل عمر رضي الله عنه عن قليل النجاسة في الثوب فقال: "إذا كان مثل ظفري هذا لا يمنع الصلاة".<br><small>ذكره فقهاء الحنفية ولا يعرف له إسناد ولو صح لكان نصاً صريحاً في اغتفار اليسير.</small></div>
+                        <div class="athar-box">ت- قال ابن المسيب: "لو كان في ثوبي قدر عدسات (حبوب العدس) من دم ما أعدت منه صلاتي"، وقال عطاء: "(قدر الدرهم - من الدم- قليل)".</div>
+                    </div>
+                    <div class="card" style="border-right-color: #f39c12">
+                        <h4>4- الإجماع</h4>
+                        <p>حكى الشاطبي في (الموافقات) الإجماع على أن الشارع لا يقصد التغليظ والمشقة بالتكاليف ولذلك شرع الرخص كالقصر والفطر. <strong>وجه الاستدلال:</strong> عدم المسامحة في اليسير يوقع في الشدة والحرج وهذا يناقض الإجماع.</p>
+                    </div>
+                     <div class="card" style="border-right-color: #27ae60">
+                        <h4>5- المعقول</h4>
+                        <ol>
+                            <li>لو شدد في اليسير للزم منه قصد الشارع للمشقة والحرج وهذا باطل بثبوت الرخص والتخفيف فيكون اللازم باطلاً.</li>
+                            <li>لو كان عدم اغتفار اليسير قاعدة، للزم تناقض أحكام الشارع لأنه شرع الرخص فيكون اللازم باطلاً.</li>
+                        </ol>
+                    </div>
+                    <div class="definition-box" style="text-align:center; border-right-color:#7f8c8d;"><strong>القواعد ذات الصلة بالقاعدة: (غير مطلوب)</strong></div>
+                </div>
+            </div>
+
+            <!-- التطبيقات -->
+            <div id="applications" class="section">
+                <div class="card">
+                    <div class="card-icon">⚖️</div>
+                    <h3>تطبيقات القاعدة في الفقه المالكي <small>(المطلوب منها أربعة فقط)</small></h3>
+                    <div class="list-item"><div class="list-number">1</div><div><strong>العفو عن يسير الدم والقيح والصديد:</strong> فيسير الدم: قال مالك إذا رآه في صلاته يمضي على صلاته. يسير القيح والصديد و (دم الحيض) عن مالك فيها قولان: 1) يعفى عن يسيره لعسر الاحتراز وهو مشهور المذهب، 2) لا يعفى عن يسيره بل هو كالبول والغائط، قليله وكثيره سواء (ورجحه اللخمي).</div></div>
+                    <div class="list-item"><div class="list-number">2</div><div><strong>العفو عن الخرق اليسير في الخف:</strong> قال مالك في الخرق يكون في الخف: (إن كان قليلاً لا يظهر منه القدم فليمسح عليه وإن كان كثيراً فاحشاً فلا يمسح).</div></div>
+                    <div class="list-item"><div class="list-number">3</div><div><strong>العفو عن العمل اليسير في الصلاة:</strong> مشهور المذهب اغتفار العمل اليسير في الصلاة كالإشارة بالرأس أو اليد أو التبسم وحك الجلد ومس اللحية وإصلاح الرداء والمشي لسد فرجة أو دفع المار... إلخ. لحديث عائشة قالت: "كان رسول الله صلى الله عليه وسلم يصلى والباب مغلق عليه فجئت فاستفتحت فمشى ففتح لي ثم رجع إلى مصلاه".</div></div>
+                    <div class="list-item"><div class="list-number">4</div><div><strong>العفو عن يسير ما يشق الاحتراز في الصوم:</strong> كالذباب وغبار الطريق والدقيق، قال مالك في الصائم يدخل حلقه الذباب: "لا شيء عليه"، وكذا الشيء يكون بين أسنانه فيبتلعه مع ريقه، وخالف أشهب فاستحب القضاء خلافاً لمالك وأنكره عليه ابن أبي زيد القيرواني.</div></div>
+                    <div class="list-item"><div class="list-number">5</div><div><strong>العفو عن القطع اليسير في الأضحية:</strong> فيعفى- عند المالكية- عن القطع اليسير في أذن الأضحية وفي الذنب لكن اختلفوا في تحديد اليسير، فقيل الثلث وقيل ما دون الثلث ورجح الباجي التفصيل: فثلث الأذن يسير لأنها جلد أما ثلث الذنب فكثير لأنه لحم وعظم وعصب وهذا تفريق حسن لتفاوت المنفعة.</div></div>
+                    <div class="list-item"><div class="list-number">6</div><div><strong>العفو عن الجائحة اليسيرة:</strong> مذهب المالكية وضع الجوائح في الثلث فصاعداً -على تفصيل طويل- أما ما دون الثلث فلا يوضع لأنه يسير، ولا يخلو -في الغالب- من عفن أو عوافي الطير تذهب بما دون ثلثه.</div></div>
+                    <div class="list-item"><div class="list-number">7</div><div><strong>العفو عن العيب اليسير في المبيع:</strong> فالعيب اليسير الذي ينقص القيمة قليلاً لا يوجب ردّ المبيع عند المالكية، وإنما يرجع بقيمة العيب (التعويض بمقدار العيب)، وذكروا أقوالاً في تحديد اليسير لا دليل عليها، كالثلث، وأتقن ضابط له هو قول القاضي عياض: (الكثير ما أضرّ بالمشتري)، فاليسير ما انتفى فيه الضرر وهذا ضابط يراعي المآل.</div></div>
+                </div>
+            </div>
+
+            <!-- المقادير -->
+            <div id="estimations" class="section">
+                <div class="card">
+                    <div class="card-icon">📏</div>
+                    <h3>مقادير اليسير عند المالكية ونقدها (مهم جداً)</h3>
+                    <p>مالم ينصّ الشارع على ضابط اليسير المغتفر، فإن ضبطه بمقادير وحدود قاطعة أمر صعب ليس بالهين ولكن مع ذلك فالقاعدة تنص على أن: (التقريب خير من التعطيل) فاجتهد الفقهاء في إيجاد ضوابط تقريبية تقديرية منها:</p>
+                    
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">أولاً: التقدير بـ (الدرهم البغلي)</h4><p>وهو مقدار مساحة الدائرة السوداء التي في ذراع البغل واستعمله المالكية لضبط يسير الدم والقيح والصديد فما دونه يسير معفو عنه وما فوقه كثير لا يعفى عنه. واختلفوا في مقدار الدرهم البغلي نفسه: فعند خليل فهو كثير واستدلوا له بحديث موضوع: "إذا كان في الثوب قدر الدرهم غُسل الثوب وأعيدت الصلاة". وقال الدردير والصاوي هو يسير واستُدلّ له بالقياس على قدر المخرج (حلقة الدُبُر) لأن الإجماع منعقد على تطهيره بالاستجمار بالحجارة، مع أنها لا تزيل عنه النجاسة تماماً، لكن اغتفر لأنه يسير، فيقاس عليه. وشَنّع ابن حزم عليهم قائلاً: فهلا قستموه على ثقب الإحليل (مخرج البول). والحق أن مالكاً لم يقدر بالدرهم البغلي، بل قال لما سئل عن التحديد بالدرهم البغلي: (لا أجيبكم إلى هذا الضلال، الدراهم تختلف)، لذلك قال ابن رشد: مالك يكره الحد في الأشياء التي لا أصل للحد في الكتاب والسنة لها. وعليه، فالأولى الرجوع للعرف والاجتهاد فما شقّ الاحتراز منه ولم يستفحشه الناس عادة، فهو يسير مغتفر.</p></div>
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">ثانياً: التقدير بـ (قدر المخرج)</h4><p>قال صلى الله عليه وسلم: (إذا ذهب أحدكم إلى الغائط فليذهب معه بثلاثة أحجار يستطيب بهن فإنها تجزيء عنه) وموضع الاستجمار (المخرج) يبقى فيه ما لا يزيله إلا الماء، لكنه معفو عنه بالنص والإجماع، فقال ابن عبد الحكم وابن رشد: قدر المخرج يسير، وعليه فيقاس الدم عليه فيعفى منه عن مقدار المخرج.</p></div>
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">ثالثاً: التقدير بـ (الخنصر)</h4><p>فقدر (الخنصر) يسير بلا خلاف عند المالكية لكنهم اختلفوا في المراد بـ (قدر الخنصر): فقيل قدر (مساحة رأسه) لا طوله، لأن طوله أكثر من الدرهم فيكون كثيراً. وقيل قدر (الأنملة العليا) من الخنصر وقيل قدر الخنصر إذا كان منطوياً. قال شيخنا (أ.د.قطب حفظه الله) بل الاحتكام إلى العرف أسلم وأحكم، لاسيما والخناصر تختلف طولاً وحجماً باختلاف الناس.</p></div>
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">رابعاً: التقدير بـ (ما دون الثلث)</h4><p>استرسل فقهاء المالكية في تقدير اليسير بالثلث في مسائل شتى متباينة، بعضها يأبى هذا التقدير كل الإباء اعتماداً على حديث الوصية: (الثلث والثلث كثير) فقاسوا جميع المواضع عليه، ولم يراعوا اختلاف العلل والمناطات ولا انعدام مطلق الشبه كتقديرهم بالثلث خرق الخف، وقطع ذَنَب الأضحية والجائحة الموضوعة، والعيوب في البيع، وغيرها كثير. وهذا عليه ملاحظات:
+                        <br>1- إذا ساغ القياس على (حديث الوصية) فمجال القياس هو (أعمال البر) كالتطوعات والصدقات للشبه القوي بين الأصل والفرع لا في جميع المواضيع، لأن في ذلك اقتطاع للحديث عن سياقه وسبب وروده وعدم مراعاة الفارق في القياس.
+                        <br>2- أن الثلث عند مالك كثير في مواضع، قليل في مواضع أخرى، قال المقري: "الثلث عند مالك... قد يكون يسيراً كما في السيف الحلي، وقد يكون كثيراً كما في الجائحة وقد يختلف"، وتقدم تفريق الباجي بين قطع ثلث الأذن في الأضحية فيغتفر، وبين ثلث ذنبها فلا يغتفر لأن الأذن مجرد جلد بخلاف الذنب فهو لحم وعظم وعصب.
+                        <br>قال شيخنا (أ.د.قطب حفظه الله) وللأسف استرسل فقهاء المالكية على هذا التقدير (الثلث) فجعلوه قاعدة مطردة وملجأً ميسوراً كلما ألجأتهم الظروف للتقدير، وهو غير مُسلّم لهم. وهناك مثالين:
+                        <br>أولهما: الخرق في الخف: فما دون الثلث مغتفر على المشهور، فإن زاد لم يجز المسح عليه! هذا مع قول مالك نفسه: "إن كان قليلاً لا يظهر منه القدم فليمسح عليه، وإن كان كثيراً فاحشاً يظهر منه القدم فلا يمسح" فلم يحده بالثلث، ولذلك قال ابن رشد (الحفيد): هذه المسألة مسكوت عنها، فلو كان فيها حكم لبينه الرسول صلى الله عليه وسلم، ثم اختار جواز المسح ولو تفاحش الخرق، مادام يسمى خفاً، وهل كانت خفاف المهاجرين والأنصار إلا مخرّقة! شيخنا، وقد ينخرق نصف الخف ويمكن متابعة المشي فيه، فالتقدير بالثلث يضيّق واسعاً ويخالف معنى الرخصة.
+                        <br>ثانيهما: ردّ الدُّور بالعيب: فقالوا: لا ترد الدار بالعيب إلا إذا أنقص من قيمتها فوق الثلث أما ما دون الثلث فيرجع بالقيمة (تعويض من مقدار العيب) ولا يرد الدار! شيخنا: ضرر هذا التقدير بيّن لا يخفى، فقد يكون الربع -في الدار- والعشر كثيراً، يضر بالمشتري! ولذلك اختار القاضي عياض: "حد الكثرة ما أضر بالمشترى"، وهو الأجدر بالضبط لأن مداره على قاعدة: "الضرر يزال".
+                        <br>3: فإن قيل بالتقدير بالثلث، (يشترط النظر في مآلاته عند التطبيق): فإن جر ضرراً غالباً: وجب إسقاط الضرر. وإن جر نفعاً غالباً: تعيّن العمل به.
+                    </p></div>
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">خامساً: التقدير بـ (رؤوس الإبر)</h4><p>روي عن مالك اغتفار يسير البول إذا كان بمقدار رؤوس الإبر، فاختلف فقهاء المذهب في تأويل هذه الرواية: فقيل: المراد (رؤوس الإبر) من البول عموماً. وقيل: بل المراد من رشاش البول المتطاير فقط، لمشقة الاحتراز منه. أما الصاوى: فضعّف هذه الرواية عن مالك.</p></div>
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">سادساً: التقدير بـ (الزمن اليسير)</h4><p>كل مسألة تتعلق بالمواقيت والآجال يقدرها المالكية بالزمن اليسير. مثالها: تجديد إخراج الزكاة قبل موعدها بزمن يسير، وتجويز تأخير تسليم رأس مال السلم عن مجلس العقد بزمن يسير. لكن تختلف تقديراتهم بحسب طبيعة كل مسألة والنظر المصلحي فيها، فأحياناً يقدرون اليسير بيوم أو يومين وفي مواضيع بمسافة المشي بين المسجد والدار... إلخ.</p></div>
+                    <div class="definition-box"><h4 style="font-size: 1.4em;">سابعاً: التقدير بـ (الاجتهاد)</h4><p>أي التقدير بالعرف. وصاغ ابن العربي قاعدة: (اليسير لا يتحدد بأكثر من الاجتهاد)، واعتبره الجزولي مشهور المذهب. لكن المتأخرين لم يعتمدوا قوله! مع أنه أجدر وأولى أن يصير مشهور المذهب، لأن مالكاً قال عن التحديد بالدرهم: (لا أجيبكم إلى هذا الضلال... الدراهم تختلف) وقال: (لكن الفاحش المشتهر هو الكثير)، وتقدم كلام ابن رشد: مالك يكره الحد في الأشياء التي لا أصل للحد لها في الكتاب والسنة. فقاعدة ابن العربي هي التي ينبغي أن تعقد فيما ليس له حد شرعاً، إذ العرف هو الحَكَم فيما لا ضابط له في الشرع.</p></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(button => {
+                button.classList.remove('active');
+            });
+            document.querySelector(`.tab-btn[onclick="showSection('${sectionId}')"]`).classList.add('active');
+        }
+        
+        function updateProgressBar() {
+            const {scrollTop, scrollHeight} = document.documentElement;
+            const scrollPercent = (scrollTop / (scrollHeight - window.innerHeight)) * 100 + '%';
+            document.getElementById('progressBar').style.setProperty('width', scrollPercent);
+        }
+
+        document.addEventListener('scroll', updateProgressBar);
+    </script>
+</body>
+</html>
+
